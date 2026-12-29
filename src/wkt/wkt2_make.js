@@ -363,8 +363,8 @@ var wkt2_ellps_info = {
 // Proj4 prime meridian id -> WKT2 info + EPSG code + canonical longitude
 var wkt2_pm_info = {
   greenwich: {epsg: 8901, name: 'Greenwich', longitude: 0},
-  lisbon:    {epsg: 8902, name: 'Lisbon',    longitude: -9.0754862},
-  paris:     {epsg: 8903, name: 'Paris',     longitude: 2.5969213},
+  lisbon:    {epsg: 8902, name: 'Lisbon',    longitude: -9.131906111111111},
+  paris:     {epsg: 8903, name: 'Paris',     longitude: 2.337229166666667},
   bogota:    {epsg: 8904, name: 'Bogota',    longitude: -74.08091666666667},
   madrid:    {epsg: 8905, name: 'Madrid',    longitude: -3.687938888888889},
   rome:      {epsg: 8906, name: 'Rome',      longitude: 12.45233333333333},
