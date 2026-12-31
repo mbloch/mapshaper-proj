@@ -46,11 +46,22 @@ function wkt2_to_proj4_postprocess(proj4, projcs) {
 }
 
 function wkt2_from_proj4(P, opts) {
-  if (typeof P === 'string' || P instanceof String) {
-    P = pj_init(String(P));
-  }
-  var tree = wkt2_make(P);
+  var tree = wkt2_make(wkt2_init_proj(P));
+  wkt2_abridge_transformation(wkt2_find(tree, 'ABRIDGEDTRANSFORMATION'));
   return wkt2_stringify(tree, opts);
+}
+
+function wkt2_init_proj(P) {
+  return typeof P === 'string' || P instanceof String ? pj_init(String(P)) : P;
+}
+
+// In WKT2 (but not PROJJSON), the parameters of an abridged transformation have
+// no units, and the scale difference is a ratio (1 + ppm * 1e-6)
+function wkt2_abridge_transformation(node) {
+  wkt2_find_all(node, 'PARAMETER').forEach(function(param) {
+    if (wkt2_id_code(param) === 8611) param[2] = 1 + param[2] * 1e-6;
+    param.splice(3, 1);
+  });
 }
 
 // --- PROJJSON bridge --------------------------------------------------------
@@ -68,7 +79,7 @@ function projjson_to_proj4(json) {
 }
 
 function projjson_from_proj4(P, opts) {
-  var wkt = wkt2_from_proj4(P);
+  var wkt = wkt2_stringify(wkt2_make(wkt2_init_proj(P)));
   var tree = wkt2_parse(wkt);
   var obj = wkt2_tree_to_projjson(tree);
   if (opts && opts.as_object) return obj;

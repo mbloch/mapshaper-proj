@@ -371,6 +371,10 @@ function wkt2_apply_abridged_transformation(normalized, abridged) {
     for (var j = 1; j < params[i].length; j++) {
       if (typeof params[i][j] === 'number') { val = params[i][j]; break; }
     }
+    if (pcode === 8611 && val != null && !wkt2_find(params[i], 'SCALEUNIT')) {
+      // without a unit, scale difference is a ratio; convert to ppm
+      val = +((val - 1) * 1e6).toFixed(8);
+    }
     if (pcode != null && val != null) map[pcode] = val;
   }
   var seven = [8605, 8606, 8607, 8608, 8609, 8610, 8611];
@@ -381,8 +385,6 @@ function wkt2_apply_abridged_transformation(normalized, abridged) {
     else arr.push(0);
   }
   if (have >= 3) {
-    // Per EPSG "abridged" convention, scale is expressed as 1+dS*1e-6 minus 1;
-    // ratio is ~ppm. Proj4 +towgs84 uses ppm too.
     if (code === 9607) {
       // Coordinate Frame -> Position Vector: negate rotations
       arr[3] = -arr[3]; arr[4] = -arr[4]; arr[5] = -arr[5];

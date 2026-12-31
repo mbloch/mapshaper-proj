@@ -1,6 +1,7 @@
 v0.1.7
 * Datum shifts are now applied when converting to and from Web Mercator (+nadgrids=@null means that the datum is WGS 84, as in PROJ). Previously, data in datums like OSGB36 and ED50 was not shifted.
 * Fixed invalid WKT1 output for definitions with +towgs84 (the TOWGS84 parameters were a quoted string).
+* Fixed the scale parameter in WKT2 output for definitions with +towgs84, which PROJ rejected.
 
 v0.1.6
 * Fixed PROJJSON output that PROJ rejected: the WGS 84 datum ensemble now lists all of its members, coordinate system axes carry an "abbreviation", the base CRS of a ProjectedCRS gets its own "coordinate_system", and the Cartesian subtype is spelled as the schema requires.
