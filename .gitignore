@@ -6,4 +6,3 @@ node_modules
 release*
 dist/*.js
 dist/*.mjs
-package-lock.json

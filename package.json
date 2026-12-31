@@ -20,8 +20,8 @@
 		"test": "mocha --recursive --check-leaks -R dot",
 		"dev": "node build -f",
 		"pretest": "node build",
-		"prepublish": "npm test",
-		"postpublish": "node ../mapshaper-extra/release.js mapshaper-proj"
+		"prepublishOnly": "npm test && ./pre-publish",
+		"release": "npm test && ./pre-publish"
 	},
 	"main": "./dist/mproj.js",
 	"module": "./dist/mproj.mjs",

@@ -1,0 +1,47 @@
+#!/bin/bash
+
+# Prepares a release: commits, tags and pushes the version. Pushing the tag
+# triggers the GitHub Actions workflow (.github/workflows/publish.yml) that
+# publishes to npm and creates the GitHub release.
+# Run via "npm run release" (or "npm publish").
+
+set -e
+
+VERSION=`node -e 'console.log(require("./package.json").version)'`
+TAGNAME="v$VERSION"
+BRANCH=`git rev-parse --abbrev-ref HEAD`
+
+if [[ "$BRANCH" != "master" ]]; then
+	echo "Releases are made from master (current branch: $BRANCH)"
+	exit 1
+fi
+
+if [[ `git tag -l "$TAGNAME"` = "$TAGNAME" ]]; then
+	echo "Tag $TAGNAME already exists. Bump the version in package.json,"
+	echo "or re-run the publish workflow for this tag:"
+	echo "  gh workflow run publish.yml -f tag=$TAGNAME"
+	exit 1
+fi
+
+if ! grep -qx "$TAGNAME" CHANGELOG.md; then
+	echo "CHANGELOG.md is missing an entry for $TAGNAME"
+	exit 1
+fi
+
+# in case package-lock.json is out of sync with package.json
+npm install
+
+git commit -a -m "$TAGNAME" || true
+git tag "$TAGNAME"
+git push --atomic origin master "$TAGNAME"
+
+echo
+echo "Pushed $TAGNAME. GitHub Actions will publish it to npm and create the release:"
+echo "  https://github.com/mbloch/mapshaper-proj/actions/workflows/publish.yml"
+echo "  (or run: gh run watch)"
+
+if [[ "$npm_lifecycle_event" = "prepublishOnly" ]]; then
+	echo
+	echo "Stopping the local npm publish -- the npm error below is expected."
+	exit 1
+fi
