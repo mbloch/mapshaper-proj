@@ -13,13 +13,13 @@ var files = [
   ['robinson_sphere_esri.prj', '+proj=robin +a=6371000 +no_defs'],
   ['wgs84_esri.prj', '+proj=longlat +datum=WGS84'],
   ['wgs84_ogc.prj', '+proj=longlat +datum=WGS84'],
-  ['web_mercator_esri.prj', '+proj=merc +lat_ts=0 +a=6378137 +no_defs'], // standard_parallel_1 not handled
-  ['web_mercator_aux_sphere_esri.prj', '+proj=merc +lat_ts=0 +a=6378137 +no_defs'], // 8 Auxiliary_Sphere_Type and standard_parallel_1
-  ['web_mercator_v2_esri.prj', '+proj=merc +a=6378137 +no_defs'],
-  ['web_mercator_v2_ogc.prj', '+proj=merc +a=6378137 +no_defs'],
-  ['web_mercator_v3_esri.prj', '+proj=merc +a=6378137 +no_defs'],
-  ['web_mercator_v3_ogc.prj', '+proj=merc +a=6378137 +no_defs'],
-  ['web_mercator_v4.prj', '+proj=merc +lat_ts=0 +a=6378137 +no_defs'], //standard_parallel_1
+  ['web_mercator_esri.prj', '+proj=merc +lat_ts=0 +a=6378137 +b=6378137 +nadgrids=@null +no_defs'], // standard_parallel_1 not handled
+  ['web_mercator_aux_sphere_esri.prj', '+proj=merc +lat_ts=0 +a=6378137 +b=6378137 +nadgrids=@null +no_defs'], // 8 Auxiliary_Sphere_Type and standard_parallel_1
+  ['web_mercator_v2_esri.prj', '+proj=merc +a=6378137 +b=6378137 +nadgrids=@null +no_defs'],
+  ['web_mercator_v2_ogc.prj', '+proj=merc +a=6378137 +b=6378137 +nadgrids=@null +no_defs'],
+  ['web_mercator_v3_esri.prj', '+proj=merc +a=6378137 +b=6378137 +nadgrids=@null +no_defs'],
+  ['web_mercator_v3_ogc.prj', '+proj=merc +a=6378137 +b=6378137 +nadgrids=@null +no_defs'],
+  ['web_mercator_v4.prj', '+proj=merc +lat_ts=0 +a=6378137 +b=6378137 +nadgrids=@null +no_defs'], //standard_parallel_1
   ['nzgd_ogc.prj', '+proj=nzmg +lat_0=-41 +lon_0=173 +x_0=2510000 +y_0=6023150 +datum=nzgd49 +no_defs'],
   ['nzgd_esri.prj', '+proj=nzmg +lat_0=-41 +lon_0=173 +x_0=2510000 +y_0=6023150 +datum=nzgd49 +no_defs'],
   // http://epsg.io/2393 and https://github.com/proj4js/proj4js/issues/222

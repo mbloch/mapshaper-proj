@@ -19,7 +19,7 @@ function wkt_make_datum(P) {
   };
   var towgs84 = pj_param(P.params, 'stowgs84');
   if (/[1-9]/.test(towgs84)) { // only adding TOWGS84 if transformation is non-zero
-    datum.TOWGS84 = towgs84;
+    datum.TOWGS84 = towgs84.split(',').map(Number);
   }
   return datum;
 }

@@ -14,7 +14,8 @@ function wkt_convert_geogcs(geogcs, opts) {
   if (aux_sphere) {
     // TODO: in addition to semimajor, ESRI supports spheres based on
     //   semiminor and authalic radii; could support these
-    str = '+a=' + spheroid[1];
+    // @null means that lat-long coordinates are WGS84
+    str = '+a=' + spheroid[1] + ' +b=' + spheroid[1] + ' +nadgrids=@null';
   } else if (datumId) {
     str = '+datum=' + datumId;
   } else if (ellId) {

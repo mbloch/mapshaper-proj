@@ -261,8 +261,7 @@ function pj_datum_transform(srcdefn, dstdefn, xx, yy, zz) {
   }
 
   if (srcdefn.datum_type == PJD_GRIDSHIFT) {
-    fatal("gridshift not implemented");
-    // pj_apply_gridshift_2()
+    // +nadgrids=@null is the only supported grid, and has no shift
     src_a = SRS_WGS84_SEMIMAJOR;
     src_es = SRS_WGS84_ESQUARED;
   }
@@ -273,7 +272,9 @@ function pj_datum_transform(srcdefn, dstdefn, xx, yy, zz) {
   }
 
   /*      Do we need to go through geocentric coordinates?                */
-  if (src_es != dst_es || src_a != dst_a ||
+  /*      (GRS80 and WGS84 are considered identical, as in                */
+  /*      pj_compare_datums())                                            */
+  if (Math.abs(src_es - dst_es) > 0.000000000050 || src_a != dst_a ||
       srcdefn.datum_type == PJD_3PARAM || srcdefn.datum_type == PJD_7PARAM ||
       dstdefn.datum_type == PJD_3PARAM || dstdefn.datum_type == PJD_7PARAM) {
 
@@ -289,11 +290,6 @@ function pj_datum_transform(srcdefn, dstdefn, xx, yy, zz) {
 
     /*      Convert back to geodetic coordinates.                           */
     pj_geocentric_to_geodetic(dst_a, dst_es, xx, yy, zz);
-
-    /*      Apply grid shift to destination if required.                    */
-    if (dstdefn.datum_type == PJD_GRIDSHIFT) {
-      pj_apply_gridshift_2(dstdefn, 1, xx, yy, zz);
-    }
   }
 }
 

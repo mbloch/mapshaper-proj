@@ -21,7 +21,12 @@ function pj_datum_set(P) {
   }
 
   nadgrids = pj_param(P.params, "snadgrids");
-  if (nadgrids && nadgrids != '@null') {
+  if (nadgrids == '@null') {
+    // The coordinates are WGS84, whatever the ellipsoid (e.g. Web Mercator)
+    P.datum_type = PJD_GRIDSHIFT;
+    return;
+  }
+  if (nadgrids) {
     fatal("+nadgrids is not implemented");
   }
   if (catalog = pj_param(P.params, "scatalog")) {

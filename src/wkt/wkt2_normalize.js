@@ -410,7 +410,7 @@ function wkt2_build_popular_visualisation_proj4(projcs) {
   var x_0 = wkt2_find_param_by_name(projcs, 'false_easting');
   var y_0 = wkt2_find_param_by_name(projcs, 'false_northing');
   var parts = ['+proj=merc'];
-  parts.push('+a=6378137');
+  parts.push('+a=6378137', '+b=6378137', '+nadgrids=@null');
   if (lon_0) parts.push('+lon_0=' + lon_0);
   if (x_0) parts.push('+x_0=' + x_0);
   if (y_0) parts.push('+y_0=' + y_0);

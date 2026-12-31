@@ -221,6 +221,7 @@ function init_axis(P) {
 
 function is_wgs84(P) {
   return P.datum_type == PJD_3PARAM &&
-    P.datum_params[0] == P.datum_params[1] == P.datum_params[2] === 0 &&
+    P.datum_params[0] === 0 && P.datum_params[1] === 0 &&
+    P.datum_params[2] === 0 &&
     P.a == 6378137 && Math.abs(P.es - 0.006694379990) < 0.000000000050;
 }

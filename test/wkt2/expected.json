@@ -5,7 +5,7 @@
     "",
     "Notes on comparing against mapshaper-proj output:",
     "- mapshaper-proj's wkt_to_proj4 does not emit '+type=crs' (PROJ >= 6 addition).",
-    "- mapshaper-proj does not support '+nadgrids=...' or '+nadgrids=@null'; those keys",
+    "- mapshaper-proj does not support '+nadgrids=...' except for '+nadgrids=@null'; those keys",
     "  should be stripped or recognized as a 'handled by fallback' case.",
     "- mapshaper-proj emits '+datum=WGS84' when the datum is recognized, rather than",
     "  expanding to '+ellps=WGS84 +towgs84=0,0,0,0,0,0,0'; EPSG.io output may differ.",
@@ -46,7 +46,7 @@
     },
     "3857": {
       "proj4_epsg_io": "+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +wktext +no_defs +type=crs",
-      "proj4_expected": "+proj=merc +a=6378137 +no_defs",
+      "proj4_expected": "+proj=merc +a=6378137 +b=6378137 +nadgrids=@null +no_defs",
       "notes": "Web Mercator. Method code 1024 (Popular Visualisation Pseudo Mercator) needs a special case: treat the ellipsoidal WGS84 base as a sphere of radius 6378137."
     },
     "27700": {
